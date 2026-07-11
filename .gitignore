@@ -1,0 +1,9 @@
+# Exclude Power BI local user settings and cache
+*.user
+.pbi/
+
+# Exclude temporary data cache files
+*.abf
+
+# Optional: Exclude local VS Code or IDE configurations if you use them
+.vscode/
