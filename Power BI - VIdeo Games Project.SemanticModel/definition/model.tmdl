@@ -1,0 +1,25 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["vg_data_dictionary","vgchartz-2024"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table vg_data_dictionary
+ref table vgchartz-2024
+ref table DateTableTemplate_e5ceb06d-2a47-462a-8aa4-7d80fc630b3a
+ref table LocalDateTable_2092c129-dbd2-4608-9c9d-b26b3d6abf2e
+ref table 'measure Table'
+ref table DimDate
+ref table LocalDateTable_809c62ba-1ad6-496b-8809-a58489d75690
+ref table Table
+
+ref cultureInfo en-US
+

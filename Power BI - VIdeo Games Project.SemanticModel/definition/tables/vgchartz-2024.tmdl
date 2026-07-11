@@ -1,0 +1,157 @@
+table vgchartz-2024
+	lineageTag: 9670be45-7e3a-4fef-a1ef-dea90958ccc5
+
+	column img
+		dataType: string
+		lineageTag: ab1a9c32-bc28-4ee7-81f1-68ca30e40e27
+		summarizeBy: none
+		sourceColumn: img
+
+		annotation SummarizationSetBy = Automatic
+
+	column title
+		dataType: string
+		lineageTag: d0f9d329-6210-4d76-acfa-61cd56516e70
+		summarizeBy: none
+		sourceColumn: title
+
+		annotation SummarizationSetBy = Automatic
+
+	column console
+		dataType: string
+		lineageTag: 6df3b09b-a17f-41aa-bcc0-16b9840c1fe8
+		summarizeBy: none
+		sourceColumn: console
+
+		annotation SummarizationSetBy = Automatic
+
+	column genre
+		dataType: string
+		lineageTag: ad7a3856-8820-4604-b947-0ce4953f436e
+		summarizeBy: none
+		sourceColumn: genre
+
+		annotation SummarizationSetBy = Automatic
+
+	column publisher
+		dataType: string
+		lineageTag: 8ac99aee-869e-4c99-9031-4359ae69f599
+		summarizeBy: none
+		sourceColumn: publisher
+
+		annotation SummarizationSetBy = Automatic
+
+	column developer
+		dataType: string
+		lineageTag: e68ded7c-a792-4af8-8bad-b83e80485756
+		summarizeBy: none
+		sourceColumn: developer
+
+		annotation SummarizationSetBy = Automatic
+
+	column critic_score
+		dataType: double
+		lineageTag: 331b335a-06aa-4fce-8347-0a133cb5cf4b
+		summarizeBy: sum
+		sourceColumn: critic_score
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column total_sales
+		dataType: double
+		lineageTag: c760b063-bb6b-4a08-9b1b-aa4b563daedc
+		summarizeBy: sum
+		sourceColumn: total_sales
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column na_sales
+		dataType: double
+		lineageTag: adb3b32b-7d65-4969-be3e-249c7b81fc8b
+		summarizeBy: sum
+		sourceColumn: na_sales
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column jp_sales
+		dataType: double
+		lineageTag: f39e59bd-7bb2-433e-8104-c793dda0fd60
+		summarizeBy: sum
+		sourceColumn: jp_sales
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column pal_sales
+		dataType: double
+		lineageTag: c90bbaa4-6707-41c6-8a28-c49fcc366296
+		summarizeBy: sum
+		sourceColumn: pal_sales
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column other_sales
+		dataType: double
+		lineageTag: e75187ed-4a09-486b-9322-f8130c4c9a0b
+		summarizeBy: sum
+		sourceColumn: other_sales
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column release_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: e4f5ba4e-e38c-4c4d-8b5a-6fc78fbab104
+		summarizeBy: none
+		sourceColumn: release_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column last_update
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: c753468e-0dca-4f96-aece-c471c26f36a6
+		summarizeBy: none
+		sourceColumn: last_update
+
+		variation Variation
+			isDefault
+			relationship: 29d54605-9ee6-4c81-8993-477649b6e532
+			defaultHierarchy: LocalDateTable_2092c129-dbd2-4608-9c9d-b26b3d6abf2e.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column NA_MarketShare = DIVIDE('vgchartz-2024'[na_sales],'vgchartz-2024'[total_sales])
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: ce4cfd3a-a5a1-4b13-9a29-549413b17972
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	partition vgchartz-2024 = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\kenee\Downloads\Video+Game+Sales\vgchartz-2024.csv"),[Delimiter=",", Columns=14, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"img", type text}, {"title", type text}, {"console", type text}, {"genre", type text}, {"publisher", type text}, {"developer", type text}, {"critic_score", type number}, {"total_sales", type number}, {"na_sales", type number}, {"jp_sales", type number}, {"pal_sales", type number}, {"other_sales", type number}, {"release_date", type date}, {"last_update", type date}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,63 @@
+table 'measure Table'
+	lineageTag: 2d7ed734-e137-4cc8-8ae6-9b2cb36136c6
+
+	measure Sales = SUM('vgchartz-2024'[total_sales])
+		lineageTag: bef07b28-bba0-4528-a3f2-2d31b5902dcc
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure count = COUNT('vgchartz-2024'[title])
+		formatString: 0
+		lineageTag: 930b84cd-b759-4440-ba2e-03a3fb9e1d70
+
+	measure 'Genre Share of Console Library' = DIVIDE(COUNT('vgchartz-2024'[title]), CALCULATE(COUNT('vgchartz-2024'[title]),ALL('vgchartz-2024'[genre])))
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 18392068-699d-4262-a900-9070a635219a
+
+	measure 'NA Market Share' = DIVIDE(SUM('vgchartz-2024'[na_sales]), SUM('vgchartz-2024'[total_sales]))
+		lineageTag: e2a5c5c3-5a75-451f-b8d7-9fc7aff5ddf4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure na_salesed = SUM('vgchartz-2024'[na_sales])
+		lineageTag: 6ddcff7a-28f2-4588-93a7-efa5dc686058
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Global sales' = SUM('vgchartz-2024'[total_sales])
+		lineageTag: 9dab3baf-41a8-4db8-a783-de7a8f6cf8f7
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'JP Share' = DIVIDE(SUM('vgchartz-2024'[jp_sales]), SUM('vgchartz-2024'[total_sales]))
+		lineageTag: 740c7898-eb8a-448e-9ff5-ddbb19c26bc7
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'PAL Share' = DIVIDE(SUM('vgchartz-2024'[pal_sales]), SUM('vgchartz-2024'[total_sales]))
+		lineageTag: 6098d372-56df-458b-bb6b-d0e02269c5e2
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Other sales' = DIVIDE(SUM('vgchartz-2024'[other_sales]),SUM('vgchartz-2024'[total_sales]))
+		lineageTag: f30ee2d6-6782-46f1-a904-6f5daec21890
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Column
+		formatString: 0
+		lineageTag: 67b8d443-630a-49ed-ac05-c66a7f1f79ee
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'measure Table' = calculated
+		mode: import
+		source = Row("Column", BLANK())
+
+	annotation PBI_Id = 313e89114d9647b49fb6c6732a13ef27
+
+	annotation 436ba87b-9c83-4389-a31b-ebd06a36be98 = {"Expression":""}
+

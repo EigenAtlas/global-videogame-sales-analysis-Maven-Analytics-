@@ -1,0 +1,22 @@
+table Table
+	lineageTag: 67313d28-6697-4117-b72d-62d06d86a3bd
+
+	column Column
+		formatString: 0
+		lineageTag: 0f9db304-37ea-4e3a-b9ca-1a027756e32c
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Table = calculated
+		mode: import
+		source = Row("Column", BLANK())
+
+	annotation PBI_Id = 1ad090966b7841899e01b9696d610c08
+
+	annotation 436ba87b-9c83-4389-a31b-ebd06a36be98 = {"Expression":""}
+
+	annotation 43dbc3e8-3a1c-4b6f-9923-b49ff7d6691c = True
+

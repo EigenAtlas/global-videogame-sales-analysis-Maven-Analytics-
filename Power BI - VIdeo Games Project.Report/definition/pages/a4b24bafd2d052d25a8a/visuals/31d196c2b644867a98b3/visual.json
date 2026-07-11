@@ -1,0 +1,272 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "31d196c2b644867a98b3",
+  "position": {
+    "x": 21,
+    "y": 60,
+    "z": 8,
+    "height": 386,
+    "width": 566,
+    "tabOrder": 8
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "vgchartz-2024"
+                    }
+                  },
+                  "Property": "title"
+                }
+              },
+              "queryRef": "vgchartz-2024.title",
+              "nativeQueryRef": "Title",
+              "displayName": "Title"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "measure Table"
+                    }
+                  },
+                  "Property": "NA Market Share"
+                }
+              },
+              "queryRef": "DimDate.NA_Share",
+              "nativeQueryRef": "NA Market Share"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "measure Table"
+                    }
+                  },
+                  "Property": "JP Share"
+                }
+              },
+              "queryRef": "measure Table.JP_Share",
+              "nativeQueryRef": "JP Share"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "measure Table"
+                    }
+                  },
+                  "Property": "PAL Share"
+                }
+              },
+              "queryRef": "measure Table.pal_Share",
+              "nativeQueryRef": "PAL Share"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "measure Table"
+                    }
+                  },
+                  "Property": "Other sales"
+                }
+              },
+              "queryRef": "measure Table.other_sales",
+              "nativeQueryRef": "Other sales"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "measure Table"
+                  }
+                },
+                "Property": "NA Market Share"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "222D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "vgchartz-2024.title"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "118D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "DimDate.NA_Share"
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {}
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "8bee9bd4e16fd2d02c9a",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "measure Table"
+              }
+            },
+            "Property": "NA Market Share"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "45e4cbed65bc6641b6cb",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "vgchartz-2024"
+              }
+            },
+            "Property": "title"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "e87b0580336de0608221",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "measure Table"
+              }
+            },
+            "Property": "JP Share"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "d379deeeec9f572605d2",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "measure Table"
+              }
+            },
+            "Property": "PAL Share"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "0c43b1165e155b0032c5",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "measure Table"
+              }
+            },
+            "Property": "Other sales"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "4a63e21ff281fe6f7850",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "measure Table"
+              }
+            },
+            "Property": "Sales"
+          }
+        },
+        "type": "Advanced",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "m",
+              "Entity": "measure Table",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "Comparison": {
+                  "ComparisonKind": 1,
+                  "Left": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Source": "m"
+                        }
+                      },
+                      "Property": "Sales"
+                    }
+                  },
+                  "Right": {
+                    "Literal": {
+                      "Value": "2L"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User"
+      }
+    ]
+  }
+}

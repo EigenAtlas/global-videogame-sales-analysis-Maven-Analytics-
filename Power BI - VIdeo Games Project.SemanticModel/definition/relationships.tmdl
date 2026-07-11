@@ -1,0 +1,14 @@
+relationship 29d54605-9ee6-4c81-8993-477649b6e532
+	joinOnDateBehavior: datePartOnly
+	fromColumn: vgchartz-2024.last_update
+	toColumn: LocalDateTable_2092c129-dbd2-4608-9c9d-b26b3d6abf2e.Date
+
+relationship 70cf929f-a576-40dc-966c-2f6812e002a7
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimDate.Date
+	toColumn: LocalDateTable_809c62ba-1ad6-496b-8809-a58489d75690.Date
+
+relationship 09ea027a-8d5f-d580-fe58-42254aba05ab
+	fromColumn: vgchartz-2024.release_date
+	toColumn: DimDate.Date
+
